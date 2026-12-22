@@ -23,20 +23,20 @@ const COMPANY = {
   // =========================================================================
   // 1. RECEIVE LEADS ON EMAIL (Yahan apna email address dalein)
   // =========================================================================
-  email: "audit@asac.in",       // e.g. "contact@yourcompany.com" or "yourname@gmail.com"
+  email: "asacaudit95@gmail.com",       // e.g. "contact@yourcompany.com" or "yourname@gmail.com"
 
   // =========================================================================
   // 2. RECEIVE LEADS ON WHATSAPP (Yahan apna WhatsApp mobile number dalein)
   // Format: International format without '+' (Jaise India ke liye 91XXXXXXXXXX)
   // =========================================================================
-  whatsapp: "918679782138",                   // e.g. "919876543210"
-  whatsappDisplay: "+91 86797 82138",     // Website text me show hone wala number
+  whatsapp: "919582471941",                   // e.g. "919876543210"
+  whatsappDisplay: "+91 95824 71941",     // Website text me show hone wala number
 
   // =========================================================================
   // 3. VOICE CALLING PHONE NUMBER
   // =========================================================================
-  phone: "+91 86797 82138",                   // Phone calls ke liye number
-  phoneDisplay: "+91 86797 82138",        // Phone display text
+  phone: "+91 95824 71941",                   // Phone calls ke liye number
+  phoneDisplay: "+91 95824 71941",        // Phone display text
 
   // =========================================================================
   // 4. OPTIONAL: DIRECT GMAIL INBOX DELIVERY KEY (Web3Forms)

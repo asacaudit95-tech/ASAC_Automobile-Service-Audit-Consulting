@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 2. Floating WhatsApp Quick-Connect Widget
-  const waNum = (typeof COMPANY !== 'undefined' && COMPANY.whatsapp) ? COMPANY.whatsapp : '918679782138';
+  const waNum = (typeof COMPANY !== 'undefined' && COMPANY.whatsapp) ? COMPANY.whatsapp : '919582471941';
   const waDefaultMsg = encodeURIComponent("Hello, I would like to schedule a Confidential Audit Review for our dealership with ASAC.");
 
   const floatingWa = document.createElement('a');

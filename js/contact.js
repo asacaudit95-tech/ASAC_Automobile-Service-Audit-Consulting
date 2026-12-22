@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getWhatsAppUrl(customText) {
-    const waNumber = (typeof COMPANY !== 'undefined' && COMPANY.whatsapp) ? COMPANY.whatsapp : '910000000000';
+    const waNumber = (typeof COMPANY !== 'undefined' && COMPANY.whatsapp) ? COMPANY.whatsapp : '919582471941';
     return `https://wa.me/${waNumber}?text=${encodeURIComponent(customText)}`;
   }
 
@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'error',
           `<div>
             <strong>⚠️ Email Submission Failed:</strong> ${result.error}<br>
-            Your form inputs have been preserved. You can email us directly at <a href="mailto:${typeof COMPANY !== 'undefined' ? COMPANY.email : 'audit-enquiry@yourdomain.com'}" style="text-decoration:underline; font-weight:600;">${typeof COMPANY !== 'undefined' ? COMPANY.email : 'our advisory desk'}</a>, or click <strong>"Connect on WhatsApp"</strong> below to send your details immediately without losing your input.
+            Your form inputs have been preserved. You can email us directly at <a href="mailto:${typeof COMPANY !== 'undefined' ? COMPANY.email : 'asacaudit95@gmail.com'}" style="text-decoration:underline; font-weight:600;">${typeof COMPANY !== 'undefined' ? COMPANY.email : 'our advisory desk'}</a>, or click <strong>"Connect on WhatsApp"</strong> below to send your details immediately without losing your input.
             <div style="margin-top:0.75rem;">
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="alert-whatsapp-action">
                 Send Request via WhatsApp Now &rarr;
