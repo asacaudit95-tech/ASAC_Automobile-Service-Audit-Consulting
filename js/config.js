@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Automotive Audit & Consulting - Central Company Configuration
  * Single source of truth for company contact details, branding, Email alerts & WhatsApp integration.
  * 
@@ -23,20 +23,20 @@ const COMPANY = {
   // =========================================================================
   // 1. RECEIVE LEADS ON EMAIL (Yahan apna email address dalein)
   // =========================================================================
-  email: "audit-enquiry@yourdomain.com",       // e.g. "contact@yourcompany.com" or "yourname@gmail.com"
+  email: "audit@asac.in",       // e.g. "contact@yourcompany.com" or "yourname@gmail.com"
 
   // =========================================================================
   // 2. RECEIVE LEADS ON WHATSAPP (Yahan apna WhatsApp mobile number dalein)
   // Format: International format without '+' (Jaise India ke liye 91XXXXXXXXXX)
   // =========================================================================
-  whatsapp: "910000000000",                   // e.g. "919876543210"
-  whatsappDisplay: "+91 (0) 0000-000000",     // Website text me show hone wala number
+  whatsapp: "918679782138",                   // e.g. "919876543210"
+  whatsappDisplay: "+91 86797 82138",     // Website text me show hone wala number
 
   // =========================================================================
   // 3. VOICE CALLING PHONE NUMBER
   // =========================================================================
-  phone: "+91 00000 00000",                   // Phone calls ke liye number
-  phoneDisplay: "+91 (0) 0000-000000",        // Phone display text
+  phone: "+91 86797 82138",                   // Phone calls ke liye number
+  phoneDisplay: "+91 86797 82138",        // Phone display text
 
   // =========================================================================
   // 4. OPTIONAL: DIRECT GMAIL INBOX DELIVERY KEY (Web3Forms)
@@ -48,10 +48,10 @@ const COMPANY = {
   // =========================================================================
   // 5. CORPORATE OFFICE & HEADQUARTERS DETAILS (Neutral Editable Placeholders)
   // =========================================================================
-  address: "[Corporate Address Placeholder, Automotive Consulting Hub, City, PIN, India]",
-  city: "[Corporate Office City, State]",
+  address: "Tower B, 4th Floor, Logix Cyber Park, Sector 62, Noida, Uttar Pradesh – 201309",
+  city: "Noida, Uttar Pradesh",
   workingHours: "Monday – Saturday: 9:30 AM – 6:30 PM IST",
-  website: "https://yourdomain.com",
+  website: "https://asac.in",
   logo: "assets/icons/logo.svg",
   favicon: "assets/icons/favicon.svg"
 };
@@ -108,3 +108,4 @@ document.addEventListener('DOMContentLoaded', () => {
     el.setAttribute('href', `https://wa.me/${COMPANY.whatsapp}?text=${text}`);
   });
 });
+

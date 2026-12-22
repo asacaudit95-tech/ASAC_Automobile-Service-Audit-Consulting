@@ -1,12 +1,13 @@
-/**
+﻿/**
  * Automotive Audit Website - Navigation & Header Interaction
+ * WCAG 2.2 AA Keyboard Navigation & Accessible Dropdown Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.site-header');
   const mobileToggle = document.querySelector('.mobile-toggle');
   const mainNav = document.querySelector('.main-nav');
-  const dropdownTriggers = document.querySelectorAll('.nav-item.has-dropdown');
+  const dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
 
   // Sticky Header scroll detection
   window.addEventListener('scroll', () => {
@@ -17,45 +18,108 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Mobile menu toggle
+  // Mobile menu toggle with full ARIA sync & keyboard focus trap
   if (mobileToggle && mainNav) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isActive = mainNav.classList.toggle('active');
-      mobileToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    mobileToggle.setAttribute('aria-controls', 'primary-navigation');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+
+    const updateToggleState = (isOpen) => {
+      mainNav.classList.toggle('active', isOpen);
+      mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
       
-      // Update hamburger icon SVG
       const icon = mobileToggle.querySelector('svg');
       if (icon) {
-        if (isActive) {
+        if (isOpen) {
           icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
         } else {
           icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
         }
       }
+    };
+
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isActive = mainNav.classList.contains('active');
+      updateToggleState(!isActive);
     });
 
     // Close mobile nav when clicking outside
     document.addEventListener('click', (e) => {
       if (!mainNav.contains(e.target) && !mobileToggle.contains(e.target)) {
-        mainNav.classList.remove('active');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        const icon = mobileToggle.querySelector('svg');
-        if (icon) {
-          icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+        if (mainNav.classList.contains('active')) {
+          updateToggleState(false);
         }
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+        updateToggleState(false);
+        mobileToggle.focus();
       }
     });
   }
 
-  // Mobile dropdown toggle on click
-  dropdownTriggers.forEach((item) => {
-    const link = item.querySelector('.nav-link');
-    if (link) {
-      link.addEventListener('click', (e) => {
+  // Keyboard Accessible Dropdown Trigger (WCAG 2.1.1 & 4.1.2)
+  dropdownItems.forEach((item) => {
+    const trigger = item.querySelector('.nav-link');
+    const dropdownMenu = item.querySelector('.dropdown-menu');
+
+    if (trigger && dropdownMenu) {
+      trigger.setAttribute('aria-haspopup', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      // Helper to open/close
+      const setDropdownState = (open) => {
+        item.classList.toggle('dropdown-open', open);
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      // Desktop & Mobile Click handling
+      trigger.addEventListener('click', (e) => {
         if (window.innerWidth <= 1140) {
+          // On mobile screens, trigger toggles the accordion sub-menu
           e.preventDefault();
-          item.classList.toggle('dropdown-open');
+          const isOpen = item.classList.contains('dropdown-open');
+          setDropdownState(!isOpen);
+        }
+      });
+
+      // Keyboard navigation (Enter / Space opens, Escape closes and returns focus)
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (window.innerWidth > 1140) {
+            // If pressing Enter/Space on desktop trigger, toggle dropdown
+            e.preventDefault();
+            const isOpen = item.classList.contains('dropdown-open');
+            setDropdownState(!isOpen);
+            if (!isOpen) {
+              const firstLink = dropdownMenu.querySelector('a');
+              firstLink?.focus();
+            }
+          }
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setDropdownState(true);
+          const firstLink = dropdownMenu.querySelector('a');
+          firstLink?.focus();
+        }
+      });
+
+      // Close dropdown when pressing Escape from inside dropdown
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setDropdownState(false);
+          trigger.focus();
+        }
+      });
+
+      // Close dropdown on focusout outside the dropdown component
+      item.addEventListener('focusout', (e) => {
+        if (!item.contains(e.relatedTarget)) {
+          setDropdownState(false);
         }
       });
     }

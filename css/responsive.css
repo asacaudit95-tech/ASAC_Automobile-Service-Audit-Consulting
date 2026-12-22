@@ -240,7 +240,7 @@
 
 /* Additional Global Responsive Polish */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
