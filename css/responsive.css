@@ -334,6 +334,11 @@ table {
   grid-column: 1 / -1;
 }
 
+/* Hide "10 Practices" badge on non-menu sidebar CTA cards across all viewports */
+.sidebar-card:not(:first-child) h3::after {
+  display: none !important;
+}
+
 /* Global Media, Button & Overflow Safety */
 img, svg {
   max-width: 100%;
@@ -547,13 +552,59 @@ img {
   .testimonials-grid,
   .tenets-pair-container,
   .engagement-steps-grid,
-  .sidebar-menu,
   .bp-grid-5,
   .bp-row-5-grid,
   .bp-auditors-grid,
   .bp-tower-grid,
   .bp-ref-grid {
     grid-template-columns: 1fr !important;
+  }
+
+  /* Compact Horizontal Scroll Pill Bar for Service Sidebar on Mobile */
+  .sidebar-card {
+    padding: 1.15rem !important;
+  }
+
+  .sidebar-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 0.55rem !important;
+    padding: 0.2rem 0 0.5rem !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .sidebar-card:not(:first-child) h3::after {
+    display: none !important;
+  }
+
+  .sidebar-menu li {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  .sidebar-menu a {
+    white-space: nowrap !important;
+    border-radius: 999px !important;
+    padding: 0.55rem 1rem !important;
+    font-size: 0.84rem !important;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #1E293B !important;
+  }
+
+  .sidebar-menu a::after,
+  .sidebar-menu a.active::before {
+    display: none !important;
+  }
+
+  .sidebar-menu a.active {
+    background: #0B2545 !important;
+    color: #FFFFFF !important;
+    border-color: #C89D3C !important;
+    padding-left: 1rem !important;
   }
 
   .audit-checklist li:last-child:nth-child(odd) {
@@ -584,14 +635,18 @@ img {
   .cta-actions-wrap,
   .form-action-buttons {
     flex-direction: column !important;
+    align-items: center !important;
     width: 100% !important;
+    gap: 0.85rem !important;
   }
 
   .cta-actions-wrap .btn,
   .form-action-buttons .btn {
     width: 100% !important;
+    max-width: 340px !important;
     min-width: 0 !important;
     flex: none !important;
+    margin: 0 auto !important;
   }
 
   .floating-whatsapp-widget {
