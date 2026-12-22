@@ -18,11 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
   backToTopBtn.className = 'back-to-top';
   backToTopBtn.setAttribute('type', 'button');
   backToTopBtn.setAttribute('aria-label', 'Back to top of page');
-  backToTopBtn.innerHTML = 
+  backToTopBtn.innerHTML = `
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <path d="M18 15l-6-6-6 6"/>
     </svg>
-  ;
+  `;
   document.body.appendChild(backToTopBtn);
 
   window.addEventListener('scroll', () => {
@@ -46,12 +46,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const floatingWa = document.createElement('a');
   floatingWa.className = 'floating-whatsapp-widget';
-  floatingWa.setAttribute('href', https://wa.me/?text=);
+  floatingWa.setAttribute('href', `https://wa.me/${waNum}?text=${waDefaultMsg}`);
   floatingWa.setAttribute('target', '_blank');
   floatingWa.setAttribute('rel', 'noopener noreferrer');
   floatingWa.setAttribute('aria-label', 'Schedule Confidential Dealership Audit Review on WhatsApp');
   floatingWa.setAttribute('data-company', 'whatsapp-float');
-  floatingWa.innerHTML = 
+  floatingWa.innerHTML = `
     <span class="floating-wa-icon" aria-hidden="true">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" focusable="false">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z" fill="#25D366"/>
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </svg>
     </span>
     <span class="floating-wa-label">Schedule on WhatsApp</span>
-  ;
+  `;
   document.body.appendChild(floatingWa);
 
   // 3. Dynamic Year in Footer

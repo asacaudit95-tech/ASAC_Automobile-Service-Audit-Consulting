@@ -286,3 +286,374 @@ table {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==========================================================================
+   COMPREHENSIVE MOBILE RESPONSIVENESS & ZERO-OVERFLOW SYSTEM
+   ========================================================================== */
+
+/* Shared Grid Utilities Replacing Inline 2-Column Grids */
+.responsive-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.responsive-two-col-lg {
+  gap: 2rem;
+}
+
+.responsive-two-col-sm {
+  gap: 1rem;
+}
+
+.industry-card-box {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.industry-card-head {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.industry-split-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* Odd-count checklist last-card span on desktop only */
+.audit-checklist li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Global Media, Button & Overflow Safety */
+img, svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* Tablet & Mobile Navigation Drawer (<= 1140px) */
+@media screen and (max-width: 1140px) {
+  .top-bar {
+    display: none !important;
+  }
+
+  body {
+    padding-top: 72px !important;
+  }
+
+  .site-header {
+    top: 0 !important;
+    height: 72px !important;
+  }
+
+  .header-inner {
+    height: 72px !important;
+    gap: 0.75rem !important;
+  }
+
+  .site-logo-img {
+    height: 46px !important;
+    max-height: 48px !important;
+    max-width: 185px !important;
+    transform: none !important;
+  }
+
+  .main-nav {
+    top: 72px !important;
+    height: calc(100vh - 72px) !important;
+    z-index: 1005 !important;
+  }
+
+  .dropdown-menu {
+    position: static !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-top: none !important;
+    border-left: 2px solid var(--color-accent-gold) !important;
+    border-radius: 0 !important;
+    margin-left: 0.5rem !important;
+    padding: 0.35rem 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    display: none !important;
+  }
+
+  .nav-item.has-dropdown.dropdown-open .dropdown-menu {
+    display: block !important;
+  }
+
+  .dropdown-link {
+    white-space: normal !important;
+    padding: 0.6rem 1rem !important;
+  }
+
+  .single-line-text {
+    white-space: normal !important;
+  }
+}
+
+/* Tablet Layout Adjustments (<= 1024px) */
+@media screen and (max-width: 1024px) {
+  .service-detail-grid,
+  .service-overview-split,
+  .home-analytics-feature-block,
+  .industry-split-grid,
+  .who-we-are-grid,
+  .story-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .service-sidebar {
+    position: static !important;
+    width: 100% !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2.25rem !important;
+  }
+
+  .bp-grid-5,
+  .bp-row-5-grid,
+  .bp-auditors-grid,
+  .bp-ref-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .bp-tower-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+}
+
+/* Mobile Devices (<= 768px) */
+@media screen and (max-width: 768px) {
+  .container,
+  .site-header .container,
+  .page-hero .container,
+  .hero-section .container,
+  .module-container,
+  .services-hero-container,
+  .container-wide,
+  .service-overview-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .hero-section {
+    padding: 2.25rem 0 2rem !important;
+  }
+
+  .hero-brand-headline {
+    font-size: clamp(1.55rem, 6.2vw, 2.2rem) !important;
+    line-height: 1.25 !important;
+    word-break: break-word;
+  }
+
+  .brand-dynamic-switcher,
+  .brand-text-active {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-sublead-text {
+    font-size: 0.96rem !important;
+    max-width: 100% !important;
+  }
+
+  .hero-focus-cycler {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 0.5rem 0.75rem !important;
+    justify-content: center;
+  }
+
+  .focus-text-viewport {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 28px;
+  }
+
+  .focus-phrase {
+    white-space: normal !important;
+    line-height: 1.35 !important;
+    font-size: 0.92rem !important;
+    height: auto !important;
+    position: relative !important;
+    display: none !important;
+  }
+
+  .focus-phrase.active {
+    display: flex !important;
+  }
+
+  .hero-dashboard-card {
+    padding: 1.25rem !important;
+  }
+
+  .dashboard-card-header {
+    flex-wrap: wrap !important;
+  }
+
+  .dashboard-tag,
+  .dashboard-model-badge {
+    white-space: normal !important;
+  }
+
+  .home-analytics-content {
+    padding: 1.5rem !important;
+  }
+
+  .responsive-two-col,
+  .feature-checklist-grid,
+  .audit-checklist,
+  .challenges-grid,
+  .services-grid,
+  .methodology-flow,
+  .benefits-grid,
+  .benefits-grid-executive,
+  .industries-grid,
+  .testimonials-grid,
+  .tenets-pair-container,
+  .engagement-steps-grid,
+  .sidebar-menu,
+  .bp-grid-5,
+  .bp-row-5-grid,
+  .bp-auditors-grid,
+  .bp-tower-grid,
+  .bp-ref-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .audit-checklist li:last-child:nth-child(odd) {
+    grid-column: auto !important;
+  }
+
+  .industry-card-box,
+  .deliverable-block {
+    padding: 1.35rem 1.15rem !important;
+  }
+
+  .industry-card-head {
+    flex-wrap: wrap !important;
+    gap: 0.9rem !important;
+  }
+
+  .service-visual-split-box {
+    grid-template-columns: 1fr !important;
+  }
+
+  .service-visual-img-wrap,
+  .service-media-banner,
+  .service-overview-image-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .cta-actions-wrap,
+  .form-action-buttons {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .cta-actions-wrap .btn,
+  .form-action-buttons .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+  }
+
+  .floating-whatsapp-widget {
+    bottom: 18px !important;
+    right: 18px !important;
+    left: auto !important;
+  }
+
+  .back-to-top {
+    bottom: 76px !important;
+    right: 18px !important;
+  }
+}
+
+/* Small Mobile Phones (<= 640px) */
+@media screen and (max-width: 640px) {
+  .site-logo-img {
+    height: 40px !important;
+    max-height: 42px !important;
+    max-width: 160px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .footer-logo-card {
+    max-width: 100% !important;
+    padding: 10px 14px !important;
+  }
+
+  .footer-logo-img {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 68px !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+    text-align: center !important;
+  }
+
+  .credentials-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .credential-box {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .credential-box:last-child {
+    border-bottom: none;
+  }
+
+  .leadership-card {
+    padding: 1.35rem 1.15rem !important;
+  }
+
+  .service-overview-text h2 {
+    font-size: 1.6rem !important;
+  }
+}
