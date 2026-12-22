@@ -334,7 +334,11 @@ table {
   grid-column: 1 / -1;
 }
 
-/* Hide "10 Practices" badge on non-menu sidebar CTA cards across all viewports */
+/* Sync sidebar badge count (11 services) & hide badge on non-menu CTA cards */
+.sidebar-card:first-child h3::after {
+  content: '11 Practices';
+}
+
 .sidebar-card:not(:first-child) h3::after {
   display: none !important;
 }
