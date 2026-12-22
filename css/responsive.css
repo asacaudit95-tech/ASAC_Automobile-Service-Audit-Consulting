@@ -211,7 +211,8 @@
   }
 
   .dashboard-metric-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
   }
 }
 
@@ -275,11 +276,14 @@ table {
   }
   .hero-actions {
     flex-direction: column;
+    align-items: center;
     width: 100%;
     gap: 0.75rem;
   }
   .hero-actions .btn {
     width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
     text-align: center;
   }
   .industries-grid {
@@ -652,16 +656,31 @@ img {
     flex-direction: column !important;
     align-items: center !important;
     width: 100% !important;
-    gap: 0.85rem !important;
+    gap: 0.75rem !important;
   }
 
   .cta-actions-wrap .btn,
-  .form-action-buttons .btn {
+  .form-action-buttons .btn,
+  .hero-actions .btn {
     width: 100% !important;
-    max-width: 340px !important;
+    max-width: 300px !important;
     min-width: 0 !important;
     flex: none !important;
     margin: 0 auto !important;
+    padding: 0.78rem 1.35rem !important;
+    font-size: 0.94rem !important;
+    border-radius: 10px !important;
+  }
+
+  .bg-navy .btn-primary,
+  .hero-section .btn-primary {
+    box-shadow: 0 4px 14px rgba(197, 160, 89, 0.25) !important;
+  }
+
+  .bg-navy .btn-outline-white,
+  .hero-section .btn-outline-white {
+    border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
   }
 
   .floating-whatsapp-widget {
@@ -746,17 +765,76 @@ img {
     gap: 0.65rem 1.15rem !important;
   }
 
+  /* Compact 2x2 KPI Dashboard Cards on Mobile */
+  .metric-box {
+    padding: 0.85rem 0.75rem !important;
+  }
+
+  .metric-label {
+    font-size: 0.68rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .metric-value {
+    font-size: 1.25rem !important;
+    margin: 0.25rem 0 !important;
+  }
+
+  .metric-badge {
+    font-size: 0.66rem !important;
+    padding: 0.2rem 0.45rem !important;
+    white-space: normal !important;
+    display: inline-block !important;
+  }
+
+  /* Sleek 2x2 Credentials Stats Grid on Mobile */
+  .credentials-strip {
+    padding: 0.5rem 0 !important;
+  }
+
   .credentials-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 !important;
   }
 
   .credential-box {
-    border-right: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.95rem 0.65rem !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
 
-  .credential-box:last-child {
-    border-bottom: none;
+  .credential-box:nth-child(2n) {
+    border-right: none !important;
+  }
+
+  .credential-box:nth-child(n+3) {
+    border-bottom: none !important;
+  }
+
+  .credential-num {
+    font-size: 1.4rem !important;
+  }
+
+  .credential-label {
+    font-size: 0.76rem !important;
+  }
+
+  /* Clean 2-Column Who We Serve Chips Grid on Mobile */
+  .who-serve-chips {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+  }
+
+  .who-serve-chip {
+    font-size: 0.78rem !important;
+    padding: 0.55rem 0.65rem !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1.3 !important;
   }
 
   .leadership-card {
