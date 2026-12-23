@@ -8220,8 +8220,17 @@ textarea:focus-visible,
 
 .brand-quote-clean {
   border: none !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
   padding: 0 !important;
+}
+
+.brand-positioning-bar {
+  padding: 1.75rem 0 !important;
+}
+
+.brand-positioning-sub {
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
 }
 
 .cta-heading-responsive {
